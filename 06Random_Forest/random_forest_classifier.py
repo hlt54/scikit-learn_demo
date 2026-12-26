@@ -17,4 +17,11 @@ y, _ = pd.factorize(train['species'])
 clf.fit(train[features], y)
 
 preds = iris.target_names[clf.predict(test[features])]
-print(pd.crosstab(test['species'], preds, rownames=['actual'], colnames=['preds']))
+species_zh = {
+    'setosa': '山鸢尾',
+    'versicolor': '变色鸢尾',
+    'virginica': '维吉尼亚鸢尾',
+}
+actual_zh = test['species'].map(lambda name: species_zh.get(str(name), name))
+preds_zh = pd.Series(preds, index=test.index).map(lambda name: species_zh.get(str(name), name))
+print(pd.crosstab(actual_zh, preds_zh, rownames=['实际类别'], colnames=['预测类别']))
