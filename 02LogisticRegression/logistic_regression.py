@@ -24,5 +24,18 @@ expected = y
 predicted = model.predict(normalized_x)
 
 # 模型拟合概述
-print(metrics.classification_report(expected, predicted))
+report = metrics.classification_report(
+    expected, predicted, target_names=['无糖尿病', '有糖尿病']
+)
+report = (
+    report.replace('precision', '精确率')
+    .replace('recall', '召回率')
+    .replace('f1-score', 'F1分数')
+    .replace('support', '支持数')
+    .replace('accuracy', '准确率')
+    .replace('macro avg', '宏平均')
+    .replace('weighted avg', '加权平均')
+)
+print(report)
+print('混淆矩阵：')
 print(metrics.confusion_matrix(expected, predicted))

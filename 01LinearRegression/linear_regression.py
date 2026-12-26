@@ -2,12 +2,15 @@ import matplotlib.pyplot as plt
 from sklearn.linear_model import LinearRegression
 import numpy as np
 
+plt.rcParams['font.sans-serif'] = ['WenQuanYi Micro Hei', 'Noto Sans CJK SC', 'SimHei', 'Microsoft YaHei']
+plt.rcParams['axes.unicode_minus'] = False
+
 
 def runplt():
     plt.figure()
-    plt.title(u'Height-Weight')
-    plt.xlabel(u'Height')
-    plt.ylabel(u'Weight')
+    plt.title(u'身高-体重')
+    plt.xlabel(u'身高')
+    plt.ylabel(u'体重')
     plt.axis([150, 190, 40, 90])
     plt.grid(True)
     return plt
